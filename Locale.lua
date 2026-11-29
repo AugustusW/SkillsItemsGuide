@@ -1,4 +1,4 @@
--- 介面文字與標點：依顯示語言（ns.lang()）。zhTW 用中文與全形標點，其他一律英文。
+-- 介面文字與標點：依顯示語言（ns.lang()）。zhTW 用中文與全形標點，frFR 用法文，其他一律英文。
 -- 顯示語言＝設定（SkillsItemsGuideDB.lang，永恆的設定頁）或客戶端語系。語系判斷只在這個檔（spec 2026-11-27 語言切換）。
 local _, ns = ...
 
@@ -123,6 +123,67 @@ LOCALES.zhTW = {
   SRC_TAG_AUTO = "自動學會", SRC_TAG_BOOK = "配方", SRC_TAG_TRAINER = "訓練師",
   REP_RANKS = { "仇恨", "敵對", "冷漠", "中立", "友好", "尊敬", "崇敬", "崇拜" },
 }
+-- 法文（spec 2026-11-29）：沒有母語者校對，玩家回報後再修。固定寬度的按鈕用短標籤
+LOCALES.frFR = {
+  ERRORS_TITLE = "SkillsItemsGuide : journal d'erreurs", ERRORS_HINT = "Cliquez sur le texte, appuyez sur Ctrl+A puis Ctrl+C pour copier, et collez-le pour signaler un problème.",
+  ERRORS_EMPTY = "Aucune erreur enregistrée.", ERRORS_SELECT_ALL = "Tout sélectionner", ERRORS_CLEAR = "Effacer",
+  ERRORS_CLEAR_CONFIRM = "Effacer toutes les erreurs ?\nCette action est irréversible. Copiez le journal avant si un problème doit être signalé.", ERRORS_CLEAR_OK = "Effacer", ERRORS_CANCEL = "Annuler",
+  OPEN = " (", CLOSE = ")", SEP = ", ", COLON = " : ",
+  WITH_OLD_FMT = "%d, %d anciennes", OLD_ONLY_FMT = "%d anciennes",
+  PROBE_TITLE = "Sonde SkillsItemsGuide",
+  PROBE_HINT = "Cliquez sur le texte, Ctrl+A puis Ctrl+C pour copier, puis collez-le. Échap pour fermer. Suivez ensuite le test de clic ci-dessous.",
+  PROBE_CLICK_STEPS = "Test de clic : prenez une pile d'objets gris. Alt+clic gauche dessus dans votre sac (1) chat fermé, (2) chat ouvert, (3) marchand ouvert. Puis tapez à nouveau /sigprobe.",
+  SLASH_TAKEN = "SkillsItemsGuide : %s est utilisé par un autre addon, non enregistré.",
+  TIMES = "x", SKILL = "compétence", MATERIALS = "Composants", COOLDOWN = "Recharge",
+  COOLDOWN_FMT = "%s %d fois (%s chacune)", MORE = "...%d de plus", ALTERNATIVES = "%d autres façons de le fabriquer",
+  ITEM_PLACEHOLDER = "Objet n°%d", RECIPE_PLACEHOLDER = "Recette n°%d",
+  SHIFT_EMPTY = "Aucun de vos métiers ne l'utilise", SHIFT_MORE = "...%d de plus",
+  OPEN_HINT = "Alt+clic gauche : ouvrir la fenêtre complète",
+  COMPARTMENT_HINT = "Cliquez pour ouvrir ou fermer la fenêtre complète. Aussi /sig, ou Alt+clic gauche sur un objet de vos sacs.",
+  USED_BY_FMT = "utilisé par %d recettes", ALL_PROFESSIONS = "Tous les métiers", NAMES_LOADING = "Chargement des noms...",
+  SEARCH_EMPTY = "Aucun résultat", PROF_EMPTY = "Aucune recette", ADDON_TITLE = "SkillsItemsGuide",
+  RECIPE_FMT = "Recette : %s", BACK = "< Retour", DOT = ", ",
+  DB_MAT_FMT = "Composant, utilisé dans %d recettes (%s)", DB_PRODUCT_FMT = "Fabricable, %s",
+  DB_CLASS_FMT = "Sort de classe, %s niveau %d", DB_COST_FMT = "Coût %s", DB_SUP_FMT = "Remplace %s",
+  DB_RECIPE_FMT = "Recette, %s", DB_YIELD_FMT = "Produit %s",
+  TAB_ITEM = "Objets", TAB_SPELL = "Sorts", DB_ALL = "Tout", DB_MAT = "Composants", DB_PRODUCT = "Fabricables",
+  DB_RECIPE = "Recettes", DB_CLASS = "Sorts de classe", DB_ALL_ITEMS = "Tous les objets", DB_ALL_SPELLS = "Tous les sorts",
+  DB_SEARCH_ITEM = "Chercher un objet", DB_SEARCH_SPELL = "Chercher un sort",
+  DB_ITEM_HINT = "Survolez une ligne pour l'infobulle du jeu ; cliquez sur un objet lié à une recette pour les détails ; Maj+clic pour le lier ; Ctrl+clic pour l'essayer",
+  DB_SPELL_HINT = "Survolez une ligne pour l'infobulle du jeu ; cliquez pour l'afficher dans son onglet",
+  DB_BACK_LIST = "< Liste", DB_MADE_BY_FMT = "Fabriqué par ces recettes (%d)", DB_USED_BY_FMT = "Utilisé dans ces recettes (%d)",
+  SET_TITLE = "Langue", SET_DESC = "Langue de l'interface et des noms de cet addon. Les infobulles et les liens de discussion du jeu restent dans la langue du jeu.",
+  SET_FOLLOW_FMT = "Suivre le jeu (actuellement : %s)",
+  TT_ILVL_FMT = "Niveau d'objet %d", RANK_FMT = "Rang %d", DUR_D_FMT = "%d j", DUR_H_FMT = "%d h", DUR_M_FMT = "%d min",
+  DB_ILVL_FMT = "niveau d'objet %d", DB_OVERFLOW_FMT = "...%d de plus, utilisez la recherche ou un filtre à gauche", DB_MORE_FMT = "Afficher plus (%d restants)",
+  TO_PROF = "Métiers >", TO_SKILL = "Sorts de classe >",
+  DB_SOURCE_FMT = "Données : API Blizzard (%s, exportées le %s)",
+  DB_SPELL_SOURCE_FMT = "Données : tables du client (%s), API Blizzard (%s)",
+  DB_ALL_CLASSES = "Tous les types", DB_ALL_QUALITY = "Toutes les qualités",
+  QUALITY_NAMES = { [0] = "Médiocre", [1] = "Classique", [2] = "Inhabituel", [3] = "Rare", [4] = "Épique", [5] = "Légendaire",
+    [6] = "Artefact", [7] = "Héritage" },
+  TAB_PROF = "Métiers", TAB_SKILL = "Classe", CLEAR = "Effacer", QUANTITY = "Qté",
+  LIST_HINT = "Survolez une icône pour le détail, cliquez sur + pour déplier", NOT_OPENED_FMT = "Ouvrez une fois la fenêtre %s pour marquer les recettes apprises",
+  DATA_VERSION = "Données %s", FOOTER_FMT = "v%s · %s · %s  |  Données : API Blizzard %s", OVERFLOW_FMT = "...%d de plus, utilisez la recherche ou choisissez un métier",
+  CLASS_LABEL = "Classe", SEARCH_SKILL = "Chercher un sort", SHOW_LEARNED = "Appris", SHOW_AVAILABLE = "Disponibles",
+  SHOW_TOOLOW = "Niveau trop bas", LV_FMT = "Niveau %d", LV_CURRENT = " (actuel)", LV_NEXT = " (suivant)",
+  YOU_FMT = "Vous : %s niveau %d", BROWSE_FMT = "Consultation : %s (sorts appris non vérifiés)",
+  NOT_TRAINER = "pas chez un maître", TRAINER_HINT = "Ouvrez une fois la fenêtre de votre maître de classe pour afficher les coûts et vérifier les niveaux",
+  SOURCE_VERIFIED = "Vérifié (%s, %s)", SOURCE_CLIENT = "Données du client (bêta %s)", NO_SKILLS = "Aucune donnée de sorts",
+  CHECK_FMT = "SkillsItemsGuide : le client indique %d recettes apprises, dont %d correspondent aux données incluses",
+  SRC_TITLE = "Comment l'apprendre", SRC_AUTO = "Appris automatiquement avec le métier", SRC_TRAINER = "Maître",
+  SRC_TRAINER_COST_FMT = "Maître, coût %s", SRC_TRAINER_GUESS = "Maître (déduit)",
+  SRC_TRAINER_GUESS_HINT = "Ouvrez une fois la fenêtre du maître de métier pour confirmer et afficher le coût",
+  SRC_TRAINER_GUESS_HINT_FMT = "Ouvrez une fois un maître %s pour confirmer et afficher le coût",
+  TRAINER_NOT_OPENED_FMT = "Ouvrez une fois le maître %s pour confirmer la provenance des recettes",
+  SRC_BOOK_FMT = "Recette : %s", SRC_SIDE_A = "[Alliance]", SRC_SIDE_H = "[Horde]",
+  SRC_QUEST_FMT = "Récompense de quête : %s", SRC_QUEST_AREA_FMT = "%s (%s)", SRC_QUEST_AREA_ONLY_FMT = "Récompense de quête, zone : %s",
+  SRC_MORE_FMT = "%d de plus", SRC_REQ_SKILL_FMT = "Compétence %d requise", SRC_REQ_LEVEL_FMT = "Niveau %d",
+  SRC_BIND_1 = "Lié quand ramassé", SRC_BIND_2 = "Lié quand équipé", SRC_REP_FMT = "%s : %s",
+  SRC_RANGE_TITLE = "Points de compétence",
+  SRC_TAG_AUTO = "Auto", SRC_TAG_BOOK = "Recette", SRC_TAG_TRAINER = "Maître",
+  REP_RANKS = { "Détesté", "Hostile", "Inamical", "Neutre", "Amical", "Honoré", "Révéré", "Exalté" },
+}
 -- 職業（ChrClasses id → 名稱、RAID_CLASS_COLORS 的鍵）
 local CLASS_TOKEN = { [1] = "WARRIOR", [2] = "PALADIN", [3] = "HUNTER", [4] = "ROGUE", [5] = "PRIEST", [7] = "SHAMAN",
   [8] = "MAGE", [9] = "WARLOCK", [11] = "DRUID" }
@@ -131,6 +192,8 @@ local CLASS = {
     [9] = "Warlock", [11] = "Druid" },
   zhTW = { [1] = "戰士", [2] = "聖騎士", [3] = "獵人", [4] = "盜賊", [5] = "牧師", [7] = "薩滿", [8] = "法師",
     [9] = "術士", [11] = "德魯伊" },
+  frFR = { [1] = "Guerrier", [2] = "Paladin", [3] = "Chasseur", [4] = "Voleur", [5] = "Prêtre", [7] = "Chaman", [8] = "Mage",
+    [9] = "Démoniste", [11] = "Druide" },
 }
 ns.CLASS_TOKEN = CLASS_TOKEN
 
@@ -141,12 +204,16 @@ local PROF = {
     [356] = "Fishing", [393] = "Skinning", [755] = "Jewelcrafting", [773] = "Inscription" },
   zhTW = { [129] = "急救", [164] = "鍛造", [165] = "製皮", [171] = "鍊金術", [182] = "草藥學", [185] = "烹飪",
     [186] = "採礦", [197] = "裁縫", [202] = "工程學", [333] = "附魔", [356] = "釣魚", [393] = "剝皮", [755] = "珠寶設計", [773] = "銘文學" },
+  frFR = { [129] = "Secourisme", [164] = "Forge", [165] = "Travail du cuir", [171] = "Alchimie", [182] = "Herboristerie",
+    [185] = "Cuisine", [186] = "Minage", [197] = "Couture", [202] = "Ingénierie", [333] = "Enchantement",
+    [356] = "Pêche", [393] = "Dépeçage", [755] = "Joaillerie", [773] = "Calligraphie" },
 }
+ns.CLASS_NAMES, ns.PROF_NAMES = CLASS, PROF -- 測試比對各語言 id 集合用
 ns.LOCALES = LOCALES
 
--- 客戶端語系對應：zhTW → zhTW；enUS／enGB → enUS；其他（deDE 等）→ nil
-local CLIENT = { zhTW = "zhTW", enUS = "enUS", enGB = "enUS" }
-local VALID = { zhTW = true, enUS = true }
+-- 客戶端語系對應：zhTW → zhTW；enUS／enGB → enUS；frFR → frFR；其他（deDE 等）→ nil
+local CLIENT = { zhTW = "zhTW", enUS = "enUS", enGB = "enUS", frFR = "frFR" }
+local VALID = { zhTW = true, enUS = true, frFR = true }
 function ns.clientLang() return CLIENT[GetLocale and GetLocale() or ""] end
 
 -- 設定值：直接讀全域存檔（ns.db 要到 ADDON_LOADED 才設）；非法值當成跟隨遊戲。正式服沒有設定頁，一律無設定
@@ -161,13 +228,13 @@ end
 function ns.lang() return setting() or ns.clientLang() or "enUS" end
 function ns.langSetting() return setting() end -- 設定頁勾選用：nil＝跟隨遊戲
 
--- 名稱要不要改用打包的：只有設定了、而且跟客戶端語言不同時。跟隨遊戲時一律 false（非中英客戶端行為不變）
+-- 名稱要不要改用打包的：只有設定了、而且跟客戶端語言不同時。跟隨遊戲時一律 false（非中英法客戶端行為不變）
 function ns.useBundled()
   local v = setting()
   return v ~= nil and v ~= ns.clientLang()
 end
 
--- 名稱用哪種語言的打包資料：顯示語言 ≠ 客戶端時用顯示語言，否則用客戶端語言（非中英客戶端＝nil，用遊戲名稱）
+-- 名稱用哪種語言的打包資料：顯示語言 ≠ 客戶端時用顯示語言，否則用客戶端語言（非中英法客戶端＝nil，用遊戲名稱）
 function ns.nameLang() return ns.useBundled() and ns.lang() or ns.clientLang() end
 
 -- 畫面會不會變：顯示語言或名稱來源任一個變了都算（deDE 跟隨遊戲→English 時 lang 不變，但名稱改用打包的）

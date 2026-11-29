@@ -186,6 +186,44 @@ do
   H.check(t:find("Argent Dawn: Honored", 1, true) and not t:find("Geehrt", 1, true), "deDE 用 L.REP_RANKS")
 end
 
+-- 法文（spec 2026-11-29）
+local function NAMES_FR()
+  local n = NAMES_()
+  n.frFR = { quest = { [10] = "Quête A" }, area = { [10] = "Forêt d'Elwynn" }, faction = { [529] = "Aube d'argent" } }
+  return n
+end
+local BOOK = { [3] = { src = "book", books = { { item = 901, fac = 529, rep = 6, quests = { 10 } } } } }
+local function srcText(ns) return table.concat(texts(ns.Source.lines(3, { side = "A", names = names(true) })), "\n") end
+do
+  -- 法文客戶端跟隨遊戲：法文名稱＋遊戲的法文等級名
+  local ns = setup("frFR", { sources = BOOK, names = NAMES_FR() })
+  _G.FACTION_STANDING_LABEL6 = "Honoré!"
+  local t = srcText(ns)
+  _G.FACTION_STANDING_LABEL6 = nil
+  H.check(t:find("Récompense de quête : Quête A (Forêt d'Elwynn)", 1, true), "法文任務與地區：" .. t)
+  H.check(t:find("Aube d'argent : Honoré!", 1, true), "法文陣營＋遊戲全域等級名")
+  -- 舊資料沒有法文：名稱退回英文，等級名用插件自己的（法文），不用遊戲全域字串
+  ns = setup("frFR", { sources = BOOK, names = NAMES_() })
+  _G.FACTION_STANDING_LABEL6 = "Honoré!"
+  t = srcText(ns)
+  _G.FACTION_STANDING_LABEL6 = nil
+  H.check(t:find("Quest A (Elwynn Forest)", 1, true), "沒有法文資料退回英文名稱")
+  H.check(t:find("Argent Dawn : Honoré", 1, true) and not t:find("Honoré!", 1, true), "沒有法文資料用 L.REP_RANKS")
+  -- 英文客戶端切法文：法文名稱＋插件自己的等級名
+  ns = setup("enUS", { sources = BOOK, names = NAMES_FR() })
+  ns.setLang("frFR")
+  _G.FACTION_STANDING_LABEL6 = "Honored!"
+  t = srcText(ns)
+  _G.FACTION_STANDING_LABEL6 = nil
+  H.check(t:find("Aube d'argent : Honoré", 1, true) and not t:find("Honored", 1, true), "切法文用法文陣營與 L.REP_RANKS")
+  -- 德文客戶端有法文資料也不受影響
+  ns = setup("deDE", { sources = BOOK, names = NAMES_FR() })
+  _G.FACTION_STANDING_LABEL6 = "Geehrt"
+  t = srcText(ns)
+  _G.FACTION_STANDING_LABEL6 = nil
+  H.check(t:find("Argent Dawn: Honored", 1, true) and not t:find("Geehrt", 1, true), "deDE 不受法文資料影響")
+end
+
 -- 技能點數區間與顏色
 do
   local ns = setup("zhTW", { sources = { [1] = { src = "auto", tr = { 1, 30, 45, 60 } }, [2] = { src = "trainer" } } })

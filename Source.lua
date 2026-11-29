@@ -27,13 +27,14 @@ ns.Source = Source
 
 local MAX_BOOKS, MAX_QUESTS = 3, 3
 -- 任務、地區、陣營名稱：兩種語言都保留，每次依名稱語言取（語言切換可立即生效）。
--- 名稱語言：顯示語言 ≠ 客戶端時用顯示語言；否則繁中客戶端用繁中，其他一律英文（與 0.5 相同）
+-- 名稱語言：顯示語言 ≠ 客戶端時用顯示語言；否則客戶端語言有打包那一份就用它（繁中、法文），其他一律英文（與 0.5 相同）
+-- 要的那份不存在（舊資料沒有法文）時退回英文
 local NAMES
 local function names()
   local all = ns.Data and ns.Data.sourceNamesByLocale
   if not all then return nil end
-  local want = ns.useBundled() and ns.lang() or (ns.clientLang() == "zhTW" and "zhTW" or "enUS")
-  return all[want]
+  local want = ns.useBundled() and ns.lang() or ns.clientLang()
+  return all[want] or all.enUS
 end
 
 -- 舊介面：測試換資料後呼叫（現在每次都即時取，不再快取）
@@ -111,9 +112,12 @@ local function stableBySide(list, sideOf, mine)
 end
 
 local function repLabel(rank)
-  -- 陣營名稱只有 zhTW／enUS 兩份；其他語系的遊戲全域字串會跟陣營名稱語言不一致，改用插件自己的等級名。
+  -- 遊戲全域字串是客戶端語言：只有客戶端語言的陣營名稱有打包時才用，否則等級名會跟陣營名稱語言不一致，
+  -- 改用插件自己的等級名（德文客戶端；舊資料沒有法文時的法文客戶端）。
   -- 顯示語言 ≠ 客戶端時遊戲全域字串是另一種語言，同樣改用插件自己的
-  if not ns.useBundled() and ns.clientLang() then
+  local all = ns.Data and ns.Data.sourceNamesByLocale
+  local lang = ns.clientLang()
+  if not ns.useBundled() and lang and all and all[lang] then
     local g = _G["FACTION_STANDING_LABEL" .. tostring(rank)]
     if type(g) == "string" and g ~= "" then return g end
   end

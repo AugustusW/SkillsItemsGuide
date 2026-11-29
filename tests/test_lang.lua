@@ -25,7 +25,7 @@ H.eq(ns.clientLang(), "enUS", "enGB 對應 enUS")
 H.eq(ns.useBundled(), false, "enGB＋設定 enUS 不用打包名稱")
 
 -- 手動改壞的存檔當成跟隨遊戲
-for _, bad in ipairs({ "frFR", 5, true }) do
+for _, bad in ipairs({ "deDE", 5, true }) do
   ns = boot("enUS", bad)
   H.eq(ns.lang(), "enUS", "非法設定 " .. tostring(bad) .. " 當成跟隨遊戲")
   H.eq(ns.useBundled(), false, "非法設定 " .. tostring(bad) .. " 不用打包名稱")
@@ -55,7 +55,7 @@ H.eq(ns.lang(), "enUS", "切換後 lang 是 enUS")
 ns.setLang(nil)
 H.eq(ns.lang(), "zhTW", "設回跟隨遊戲")
 H.eq(SkillsItemsGuideDB.lang, nil, "跟隨遊戲時設定清空")
-ns.setLang("frFR")
+ns.setLang("deDE")
 H.eq(SkillsItemsGuideDB.lang, nil, "非法值不寫入")
 
 -- L 與 L.bind 跟著顯示語言

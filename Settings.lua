@@ -1,16 +1,17 @@
 -- 設定頁（只在永恆載入）：選項 → 插件 → 技能物品指南。
--- 三個單選：跟隨遊戲／繁體中文／English，點了立即生效（spec 2026-11-27 語言切換 §5）
+-- 四個單選：跟隨遊戲／繁體中文／English／Français，點了立即生效（spec 2026-11-27 語言切換 §5、2026-11-29 法文）
 local _, ns = ...
 local L = ns.L
 
 local S = {}
 ns.Settings = S
 
-local NATIVE = { zhTW = "繁體中文", enUS = "English" } -- 語言名稱用該語言本身書寫，不翻譯
+local NATIVE = { zhTW = "繁體中文", enUS = "English", frFR = "Français" } -- 語言名稱用該語言本身書寫，不翻譯
 local CHOICES = {
   { value = nil, label = function() return string.format(L.SET_FOLLOW_FMT, NATIVE[ns.clientLang() or "enUS"]) end },
   { value = "zhTW", label = function() return NATIVE.zhTW end },
   { value = "enUS", label = function() return NATIVE.enUS end },
+  { value = "frFR", label = function() return NATIVE.frFR end },
 }
 local boxes = {}
 

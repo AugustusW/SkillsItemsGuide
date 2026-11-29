@@ -3,6 +3,20 @@
 每個版本一段，標題是 `## <版本>`；段內小標用 `###`。發版時 GitHub Release 與 CurseForge 的更新說明取自對應的段落。
 0.6.0 起每段英文在上、中文在下，中間用 `---` 分隔。
 
+## 0.7.0
+
+- French: on a French (frFR) game client the addon now shows its interface, class and profession names, and the quest, zone and faction names in recipe sources in French. Item and spell names already came from the game and stay in French.
+- Forever: the language setting under Options > AddOns > SkillsItemsGuide adds Français, so any client can switch the addon to French. Item, recipe, spell and item category names then use French names bundled with the addon. The game's own tooltips and chat links stay in the client language.
+- The French translation has not been checked by a native speaker yet. Please report anything that reads oddly.
+- Clients in other languages, and anyone who does not pick Français, see no change. The download grows by about 560 KB of bundled French names; they are only unpacked when French is in use.
+
+---
+
+- 法文：法文（frFR）客戶端現在會用法文顯示插件介面、職業與專業名稱，以及配方來源裡的任務、地區、陣營名稱。物品與法術名稱本來就是遊戲提供的，維持法文
+- 永恆：「選項 → 插件 → 技能物品指南」的語言設定新增 Français，任何客戶端都能切成法文。切換後物品、配方、法術名稱與物品類別改用插件內附的法文名稱；遊戲本身的提示框與聊天連結仍是客戶端語言
+- 法文翻譯還沒有母語者校對，看到不自然的地方歡迎回報
+- 其他語言的客戶端、以及沒有選 Français 的人，畫面與操作都不變。下載檔多約 560 KB 的內附法文名稱，只有用到法文時才會解開
+
 ## 0.6.1
 
 - The login reminder (and the line at the bottom of the addon window) about profession windows you have never opened now only lists professions where you have learned at least one recipe. Before, a profession with no learned recipes, such as Fishing in Forever, was listed on every login even after you opened it, because its window is empty and the addon could not tell which profession it belonged to.

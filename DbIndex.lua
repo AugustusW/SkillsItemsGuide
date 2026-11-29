@@ -28,28 +28,36 @@ function DbIndex.allItems()
   return all
 end
 
--- 英文名稱（一行一個、順序同 rows）：第一次需要時才解（繁中使用者跟隨遊戲時不解，不多佔記憶體）
-local enDecoded = false
-function DbIndex.decodeEn()
+-- 其他語言的名稱（一行一個、順序同 rows）：第一次需要時才解（沒用到那個語言就不解，不多佔記憶體）
+-- enUS：Items.lua 的 D.allItems.en；frFR：ItemsFr.lua 的 D.allItemsFr.fr（spec 2026-11-29）
+local LANG_SRC = {
+  enUS = function() local s = ns.Data.allItems return s and s.en end,
+  frFR = function() local s = ns.Data.allItemsFr return s and s.fr end,
+}
+local LANG_FIELD = { enUS = "en", frFR = "fr" }
+local decoded = {}
+local function decodeLang(lang)
   local a = DbIndex.allItems()
-  if enDecoded then return a end
-  enDecoded = true
-  local src = ns.Data.allItems
-  if src and src.en and allOrder then
+  if decoded[lang] then return a end
+  decoded[lang] = true
+  local text, field = LANG_SRC[lang](), LANG_FIELD[lang]
+  if text and allOrder then
     local k = 0
-    for n in src.en:gmatch("([^\n]*)\n") do
+    for n in text:gmatch("([^\n]*)\n") do
       k = k + 1
-      if n ~= "" and allOrder[k] then a[allOrder[k]].en = n end
+      if n ~= "" and allOrder[k] then a[allOrder[k]][field] = n end
     end
   end
   return a
 end
+function DbIndex.decodeEn() return decodeLang("enUS") end
 
 local function packed(id, lang)
   local a = DbIndex.allItems()[id]
   if not a then return nil end
   local n
-  if lang == "zhTW" then n = a.name elseif lang == "enUS" then n = DbIndex.decodeEn()[id].en end
+  if lang == "zhTW" then n = a.name
+  elseif LANG_SRC[lang] then n = decodeLang(lang)[id][LANG_FIELD[lang]] end
   return n ~= "" and n or nil
 end
 
@@ -73,7 +81,7 @@ function DbIndex.quality(id)
   return a and a.q
 end
 
--- 搜尋用名稱：繁中、英文直接用打包名稱（不向伺服器請求）；其他語系只搜專業物品（走 Names.item）
+-- 搜尋用名稱：繁中、英文、法文直接用打包名稱（不向伺服器請求）；其他語系只搜專業物品（走 Names.item）
 -- lang：名稱語言（ns.nameLang，DbIndex.items 開頭算一次往下傳）
 local function searchName(id, lang)
   if lang == "zhTW" then
@@ -141,16 +149,16 @@ local function nameMatches(name, id, q)
   return name:find(q, 1, true) ~= nil, false
 end
 
--- 類別名稱：打包的是繁中（另有英文 itemClassesEn）；跟隨遊戲時非繁中客戶端先跟遊戲要當地語言的名稱，拿不到才用打包的
+-- 類別名稱：打包的是繁中（另有英文 itemClassesEn、法文 itemClassesFr）；跟隨遊戲時非繁中客戶端先跟遊戲要當地語言的名稱，拿不到才用打包的
+local CLASS_TABLE = { enUS = "itemClassesEn", frFR = "itemClassesFr" }
 function DbIndex.className(c, s)
   local cls = ns.Data.itemClasses and ns.Data.itemClasses[c]
   if not cls then return nil, nil end
   local name, sub = cls.name, s and cls.sub and cls.sub[s]
   if ns.useBundled() then
-    if ns.lang() == "enUS" then
-      local en = ns.Data.itemClassesEn and ns.Data.itemClassesEn[c]
-      if en then name = en.name or name; if s then sub = (en.sub and en.sub[s]) or sub end end
-    end
+    local key = CLASS_TABLE[ns.lang()]
+    local t = key and ns.Data[key] and ns.Data[key][c]
+    if t then name = t.name or name; if s then sub = (t.sub and t.sub[s]) or sub end end
     return name, sub
   end
   if ns.clientLang() ~= "zhTW" and C_Item then
