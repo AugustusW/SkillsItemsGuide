@@ -32,11 +32,24 @@ function Tooltip.add(tooltip, itemId)
   end
 end
 
+-- GameTooltip 目前的內容是不是插件會加行的東西（物品，或自家拆解樹的法術）。
+-- 2026-12-02：游標停在玩家／NPC 上按 Shift，插件照樣叫 RefreshData 重建單位 tooltip，
+-- 這個呼叫從插件發出（tainted），Blizzard 在裡面讀到單位的 secret value 就報錯
+-- （GameTooltip_UnitColor → UnitPlayerControlled）。單位、光環、一般法術這類 tooltip
+-- 插件本來就沒有加任何行，不該由插件觸發重建。
+-- 每次 tooltip 換內容都會觸發 OnTooltipCleared（先清標記），之後物品 post-call 才把標記設回來。
+-- 掛不上 OnTooltipCleared 的 client 無法得知內容何時換掉，保守起見永遠不設標記（Shift 不重畫）
+local refreshable, canTrack = false, false
+local function markRefreshable(tooltip)
+  if canTrack and tooltip == GameTooltip then refreshable = true end
+end
+
 -- 游標停在物品上按／放 Shift 時重新產生 tooltip
 local function refresh()
   local tt = GameTooltip
   if not (tt and tt:IsShown()) then return end
   if ns.Window and ns.Window.refreshTree and ns.Window.refreshTree(tt) then return end
+  if not refreshable then return end
   if tt.RefreshData then
     tt:RefreshData()
   else
@@ -52,6 +65,7 @@ table.insert(ns.onLoad, function()
     TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Item, function(tooltip, data)
       -- 並排的配方書 tooltip 只顯示遊戲原本的內容，不加數量行與拆解樹
       if ns.SourceTip and ns.SourceTip.isSourceTip(tooltip) then return end
+      markRefreshable(tooltip)
       -- 物品等級先插（改名稱下一行），再由 Tooltip.add 在最下面加專業數量
       if ns.ItemLevel then ns.ItemLevel.add(tooltip, data and data.id) end
       Tooltip.add(tooltip, data and data.id)
@@ -60,9 +74,15 @@ table.insert(ns.onLoad, function()
     if Enum.TooltipDataType.Spell then
       TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Spell, function(tooltip)
         if ns.SourceTip and ns.SourceTip.isSourceTip(tooltip) then return end
+        -- 只有自家拆解樹的法術 tooltip 需要 Shift 重畫；一般法術（技能列等）不碰
+        if ns.Window and ns.Window.ownsTooltip and ns.Window.ownsTooltip(tooltip) then markRefreshable(tooltip) end
         if ns.Window and ns.Window.addTreeIfOwned then ns.Window.addTreeIfOwned(tooltip) end
       end)
     end
+  end
+  if GameTooltip and GameTooltip.HookScript then
+    GameTooltip:HookScript("OnTooltipCleared", function() refreshable = false end)
+    canTrack = true
   end
   local f = CreateFrame("Frame")
   f:RegisterEvent("MODIFIER_STATE_CHANGED")

@@ -3,6 +3,14 @@
 每個版本一段，標題是 `## <版本>`；段內小標用 `###`。發版時 GitHub Release 與 CurseForge 的更新說明取自對應的段落。
 0.6.0 起每段英文在上、中文在下，中間用 `---` 分隔。
 
+## 0.7.1
+
+- Fixed an error ("bad argument #1 to 'UnitPlayerControlled' ... Secret values are only allowed during untainted execution") when pressing or releasing Shift while the cursor was over a player or NPC. The addon now refreshes the tooltip on Shift only when it is showing an item, or a recipe from the addon's own window.
+
+---
+
+- 修正游標停在玩家或 NPC 上時按下／放開 Shift 會跳出錯誤（「bad argument #1 to 'UnitPlayerControlled' … Secret values are only allowed during untainted execution」）。現在只有提示框顯示的是物品、或插件視窗裡的配方時，按 Shift 才會重畫
+
 ## 0.7.0
 
 - French: on a French (frFR) game client the addon now shows its interface, class and profession names, and the quest, zone and faction names in recipe sources in French. Item and spell names already came from the game and stay in French.

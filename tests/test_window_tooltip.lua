@@ -129,6 +129,9 @@ do
   H.eq(find("學會方式"), nil, "showTree 無 opts（DbTab）沒有學會方式")
   H.eq(find("技能點數"), nil, "showTree 無 opts（DbTab）沒有技能點數")
 
+  -- ownsTooltip：Shift 重畫只限自家配方圖示的 tooltip（Tooltip.lua 用它判斷法術 tooltip 可不可以刷新）
+  H.eq(n.Window.ownsTooltip({ GetOwner = function() return {} end }), false, "owner 是別人時 ownsTooltip 為 false")
+  H.eq(n.Window.ownsTooltip({}), false, "沒有 GetOwner 時 ownsTooltip 為 false")
   -- 原生物品 tooltip（Tooltip.lua post-call）：不是圖示 owner 就不補任何樹；owner 是別人
   lines, colors = {}, {}
   n.Window.addTreeIfOwned({ GetOwner = function() return {} end, AddLine = tip.AddLine })
@@ -136,6 +139,7 @@ do
   -- 清單列圖示 hover 之後的 post-call 重建仍帶兩段
   local row = n.Window._rows[1]
   row.icon._scripts.OnEnter(row.icon)
+  H.eq(n.Window.ownsTooltip(tip), true, "清單列圖示 hover 後 ownsTooltip 為 true")
   lines, colors = {}, {}
   n.Window.addTreeIfOwned(tip)
   H.check(find("學會方式") ~= nil, "清單列圖示 hover 的 post-call 重建仍帶兩段")

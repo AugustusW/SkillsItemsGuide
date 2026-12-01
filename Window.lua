@@ -233,9 +233,14 @@ local function appendTree(tooltip, native)
   tree.added = true
 end
 
+-- tooltip 目前是不是自家配方圖示（拆解樹）的
+function Window.ownsTooltip(tooltip)
+  return tree.owner ~= nil and tooltip.GetOwner ~= nil and tooltip:GetOwner() == tree.owner
+end
+
 -- post-call 用：這個 tooltip 現在是不是某個配方圖示的拆解 tooltip，是就補上拆解樹
 function Window.addTreeIfOwned(tooltip)
-  if tree.owner and tooltip.GetOwner and tooltip:GetOwner() == tree.owner then appendTree(tooltip, true) end
+  if Window.ownsTooltip(tooltip) then appendTree(tooltip, true) end
 end
 
 -- opts.withSource = Source ctx：只有專業清單列的圖示帶（DbTab 與其他呼叫端不帶）
