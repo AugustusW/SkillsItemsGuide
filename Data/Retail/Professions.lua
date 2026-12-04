@@ -3,10 +3,10 @@ local _, ns = ...
 ns.Data = ns.Data or {}
 local D = ns.Data
 D.meta = D.meta or {}
-D.meta.db2Build = "12.1.5.70961"
-D.meta.generated = "2026-11-21"
-D.meta.profVersion = "static-12.1.5_70077-tw"
-D.meta.sources = {db="086bfdd6d389ee30",["wago:SkillLineAbility"]="0fa7ed0fdd2004c4",["wago:SpellCooldowns"]="e89a46ad2405661f",["wago:SpellEffect"]="7f9750674222924a",["wago:SpellName_zhTW"]="a53fe9b23ae4769f"}
+D.meta.db2Build = "12.1.7.71263"
+D.meta.generated = "2026-12-04"
+D.meta.profVersion = "static-12.1.7_71067-tw"
+D.meta.sources = {db="157af5f4b5e84ce9",["wago:SkillLineAbility"]="14b80d06372b4615",["wago:SpellCooldowns"]="4f03f3a8083b9ff4",["wago:SpellEffect"]="772eca449e683e66",["wago:SpellName_zhTW"]="5d22c9166cf4613c"}
 D.itemNames = {
   [118]="初級治療藥水",
   [159]="清涼的泉水",
@@ -1445,7 +1445,7 @@ D.itemNames = {
   [21990]="幽紋繃帶",
   [21991]="厚幽紋繃帶",
   [22191]="黑曜石鎧甲外套",
-  [22194]="毀滅者之黑握",
+  [22194]="黑色毀滅者手套",
   [22195]="輕巧黑曜石腰帶",
   [22196]="厚黑曜石胸甲",
   [22197]="厚重黑曜石腰帶",

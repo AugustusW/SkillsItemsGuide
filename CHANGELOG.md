@@ -3,6 +3,14 @@
 每個版本一段，標題是 `## <版本>`；段內小標用 `###`。發版時 GitHub Release 與 CurseForge 的更新說明取自對應的段落。
 0.6.0 起每段英文在上、中文在下，中間用 `---` 分隔。
 
+## 0.7.2
+
+- Data refresh (2026-12-04). Classic Forever: added the Leatherworking recipe Centaur Hoofwarmers (skill 165), and corrected the reagents of four recipes (SAF-T Tabs and SAF-T Copper Bomb take Linen Cloth, not Linen Cloak; Skywall Souffle and Pincer Bites take Mild Spices, not Simple Flour, and Skywall Souffle needs one Small Egg instead of two). Retail: profession data updated to game build 12.1.7.
+
+---
+
+- 資料更新（2026-12-04）。永恆：新增製皮配方「半人馬暖蹄鞋」（技能 165）；修正四個配方的材料（「SAF-T標籤」與「SAF-T銅殼炸彈」改用亞麻布，原本誤列亞麻披風；「天空之牆舒芙蕾」與「鉗子點心」改用甜香料，原本誤列簡易麵粉，「天空之牆舒芙蕾」的小蛋也從 2 顆改為 1 顆）。正式版：專業資料更新到遊戲版本 12.1.7
+
 ## 0.7.1
 
 - Fixed an error ("bad argument #1 to 'UnitPlayerControlled' ... Secret values are only allowed during untainted execution") when pressing or releasing Shift while the cursor was over a player or NPC. The addon now refreshes the tooltip on Shift only when it is showing an item, or a recipe from the addon's own window.

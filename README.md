@@ -60,7 +60,7 @@ If this addon helps you, a star on the repo helps other players find it. 覺得�
 
 - 永恆專業：官方 Web API（`static-1.60.1_70399-forever-tw`），經 `tools/build_data.py professions` 產生
 - 永恆全部物品（物品分頁）：同一份官方 Web API 資料（`static-1.60.1_70399-forever-tw`），經 `tools/build_data.py items` 產生
-- 正式版專業：官方 Web API（`static-12.1.5_70077-tw`）＋ wago.tools 12.1.5 客戶端資料表的材料槽與品質，經 `tools/build_data.py retail` 產生
+- 正式版專業：官方 Web API（`static-12.1.7_71067-tw`）＋ wago.tools 12.1.7 客戶端資料表的材料槽與品質，經 `tools/build_data.py retail` 產生
 - 職業技能、冷卻、配方對應法術：wago.tools 的 1.60.1.71037 客戶端資料表
 - 語言切換用的中英法法術名稱與物品類別英法文名稱：wago.tools 1.60.1.71037 客戶端資料表（`SpellName`、`ItemClass`、`ItemSubClass`），經 `tools/build_data.py langnames` 產生
 - 法文物品名稱（`Data/Forever/ItemsFr.lua`）：同一份官方 Web API 資料，經 `tools/build_data.py items` 產生
