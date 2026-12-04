@@ -102,7 +102,7 @@ H.check(#ns.Window.state().list > 0, "繁中用打包名稱就搜得到「亞麻
 -- 7. 英文 client：名稱未快取時標題用佔位；有結果但仍有名稱在載入，結果照列、標題提示載入中
 ns = boot("enUS")
 ns.Window.open({ material = 2589 })
-H.eq(ns.Window.state().header, "Linen Cloth: used by 12 recipes", "英文名稱未快取時標題用打包英文名（0.4.0 前是 Item #2589 佔位）")
+H.eq(ns.Window.state().header, "Linen Cloth: used by 14 recipes", "英文名稱未快取時標題用打包英文名（0.4.0 前是 Item #2589 佔位）")
 clientNames[2589] = "Linen Cloth"
 SkillsItemsGuideCharDB = { professions = { ["197"] = true } }
 ns.Window.open({})

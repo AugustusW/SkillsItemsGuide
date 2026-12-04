@@ -57,7 +57,7 @@ H.eq(ns.Window.itemColor(19019), ns.Window.QUALITY[5], "全部物品的品質用
 local function has(list, x) for _, v in ipairs(list) do if v == x then return true end end return false end
 H.eq(D.itemInfo(2589).isMat, true, "亞麻布是材料")
 H.check(has(D.items({ kind = "mat" }).list, 2589), "材料篩選有亞麻布")
-H.check(D.itemSummary(2589):find("用於 12 條配方", 1, true) ~= nil, "亞麻布摘要：用於 12 條配方（" .. D.itemSummary(2589) .. "）")
+H.check(D.itemSummary(2589):find("用於 14 條配方", 1, true) ~= nil, "亞麻布摘要：用於 14 條配方（" .. D.itemSummary(2589) .. "）")
 
 local both, productOnly
 for id in pairs(ns.Data.items) do

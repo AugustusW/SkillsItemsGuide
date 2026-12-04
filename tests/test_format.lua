@@ -14,13 +14,13 @@ end
 H.reset({ locale = "zhTW" })
 local ns = H.load(FILES)
 ns.Index.build()
-H.eq(ns.Format.countsLine(2589, names(PROF_ZH)), "工程學（6）、鍛造（3）、急救（2）、裁縫（1）", "zhTW 平常一行")
+H.eq(ns.Format.countsLine(2589, names(PROF_ZH)), "工程學（8）、鍛造（3）、急救（2）、裁縫（1）", "zhTW 平常一行")
 H.eq(ns.Format.countsLine(999999, names(PROF_ZH)), nil, "沒有用途回 nil")
 
 H.reset({ locale = "enUS" })
 ns = H.load(FILES)
 ns.Index.build()
-H.eq(ns.Format.countsLine(2589, names(PROF_EN)), "Engineering (6), Blacksmithing (3), First Aid (2), Tailoring (1)", "enUS 平常一行")
+H.eq(ns.Format.countsLine(2589, names(PROF_EN)), "Engineering (8), Blacksmithing (3), First Aid (2), Tailoring (1)", "enUS 平常一行")
 
 -- Shift：只列有學的專業，已學／未學
 H.reset({ locale = "zhTW" })

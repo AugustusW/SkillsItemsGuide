@@ -9,8 +9,8 @@ local function totalsMap(res) local m = {} for _, t in ipairs(res.totals) do m[t
 local pc = ns.Index.profCounts(2589)
 local s = {}
 for _, x in ipairs(pc) do s[#s + 1] = x.prof .. "=" .. x.n end
-H.eq(table.concat(s, ","), "202=6,164=3,129=2,197=1", "亞麻布的專業計數依數量排序")
-H.eq(#ns.Index.usedBy(2589), 12, "亞麻布被 12 條配方使用")
+H.eq(table.concat(s, ","), "202=8,164=3,129=2,197=1", "亞麻布的專業計數依數量排序")
+H.eq(#ns.Index.usedBy(2589), 14, "亞麻布被 14 條配方使用")
 H.eq(ns.Index.madeBy(2996)[1], 2359, "亞麻布卷由配方 2359 製作")
 H.eq(ns.Index.profCounts(999999) and #ns.Index.profCounts(999999), 0, "沒有用途的物品回空表")
 

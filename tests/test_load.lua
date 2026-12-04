@@ -10,7 +10,7 @@ local ok2, err = pcall(function()
   H.fire("MODIFIER_STATE_CHANGED", "LSHIFT", 1)
 end)
 H.check(ok2, "登入流程與事件不報錯：" .. tostring(err))
-H.check(ok and #ns.Index.usedBy(2589) == 12, "載入後反查索引已建立")
+H.check(ok and #ns.Index.usedBy(2589) == 14, "載入後反查索引已建立")
 
 -- 正式版（_Mainline TOC、正式版 API 白名單、WOW_PROJECT_ID=1）
 H.reset({ manifest = "api_manifest_retail.lua", projectId = 1 })

@@ -45,7 +45,7 @@ H.check(type(postCall) == "function", "掛上 Item 類 tooltip 的 PostCall")
 local bagButton = { GetBagID = function() return 0 end }
 local tt = newTooltip(bagButton)
 postCall(tt, { id = 2589 })
-H.check(texts(tt):find("工程學（6）、鍛造（3）、急救（2）、裁縫（1）", 1, true), "平常加一行專業（數量）")
+H.check(texts(tt):find("工程學（8）、鍛造（3）、急救（2）、裁縫（1）", 1, true), "平常加一行專業（數量）")
 H.check(not texts(tt):find("亞麻布卷 亞麻布（2）", 1, true), "沒按 Shift 不列配方")
 H.check(texts(tt):find("Alt+左鍵", 1, true) == nil, "沒按 Shift 時不出現開啟提示")
 
