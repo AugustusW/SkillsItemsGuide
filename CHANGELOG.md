@@ -3,6 +3,16 @@
 每個版本一段，標題是 `## <版本>`；段內小標用 `###`。發版時 GitHub Release 與 CurseForge 的更新說明取自對應的段落。
 0.6.0 起每段英文在上、中文在下，中間用 `---` 分隔。
 
+## 0.7.3
+
+- Data refresh (2026-12-20). Classic Forever: updated the reagents of 217 recipes to match the current game data (Tailoring 101, Leatherworking 35, Blacksmithing 32, Alchemy 26, Enchanting 18, Engineering 5). 215 of them now need fewer materials in total. For example, Mighty Rage Potion needs 2 of its main herb instead of 3.
+- Retail: added one recipe.
+
+---
+
+- 資料更新（2026-12-20）。永恆：217 個配方的材料改為目前的遊戲資料（裁縫 101、製皮 35、鍛造 32、鍊金 26、附魔 18、工程學 5），其中 215 個需要的材料總數變少。例如強效怒氣藥水的主要草藥從 3 株改為 2 株
+- 正式版：新增 1 個配方（秘法師的研究板）
+
 ## 0.7.2
 
 - Data refresh (2026-12-04). Classic Forever: added the Leatherworking recipe Centaur Hoofwarmers (skill 165), and corrected the reagents of four recipes (SAF-T Tabs and SAF-T Copper Bomb take Linen Cloth, not Linen Cloak; Skywall Souffle and Pincer Bites take Mild Spices, not Simple Flour, and Skywall Souffle needs one Small Egg instead of two). Retail: profession data updated to game build 12.1.7.

@@ -3,10 +3,10 @@ local _, ns = ...
 ns.Data = ns.Data or {}
 local D = ns.Data
 D.meta = D.meta or {}
-D.meta.db2Build = "12.1.7.71263"
-D.meta.generated = "2026-12-04"
+D.meta.db2Build = "12.1.7.71423"
+D.meta.generated = "2026-12-20"
 D.meta.profVersion = "static-12.1.7_71067-tw"
-D.meta.sources = {db="157af5f4b5e84ce9",["wago:SkillLineAbility"]="14b80d06372b4615",["wago:SpellCooldowns"]="4f03f3a8083b9ff4",["wago:SpellEffect"]="772eca449e683e66",["wago:SpellName_zhTW"]="5d22c9166cf4613c"}
+D.meta.sources = {db="466e8b1891235885",["wago:SkillLineAbility"]="876b8ac13739bc41",["wago:SpellCooldowns"]="4347bc8aeb811f62",["wago:SpellEffect"]="ac989f3d10d712e5",["wago:SpellName_zhTW"]="0be05593c518ef11"}
 D.itemNames = {
   [118]="初級治療藥水",
   [159]="清涼的泉水",
@@ -25815,6 +25815,7 @@ D.recipes = {
   [59374]={icon=136249,p=197,q=1,r={{111557,6},{113588,1},{114931,2},{251766,5}},spell=1315766,t=2535},
   [59382]={icon=4620676,p=773,q=1,r={{168589,15},{171315,3},{173058,5},{180732,1},{251772,10}},spell=1316306,t=2756},
   [59383]={icon=4620669,p=171,q=1,r={{171289,5},{171292,5},{180732,1},{251772,5}},spell=1316323,t=2750},
+  [59407]={icon=4620676,p=773,q=1,r={{123918,1},{127037,5},{129032,15},{129034,5},{251767,10}},spell=1317428,t=2508},
 }
 D.slotGroups = {
   [189143]={189143,188658,190311},
